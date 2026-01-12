@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres
+    restart: no
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+      POSTGRES_DB: 2ndhand
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+  spring:
+    build: .
+    restart: no
+    depends_on:
+      - db
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./test:/app/test
