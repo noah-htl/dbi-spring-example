@@ -11,6 +11,11 @@ public class ArticleController {
     @Autowired
     private ArticleService articleService;
 
+    @GetMapping("/article/list/{id}")
+    public List<Article> getArticleFromList(@RequestParam("id") long id) {
+        return articleService.getArticleFromList(id);
+    }
+
     @GetMapping("/article/{id}")
     public Article getArticle(@RequestParam("id") long id) {
         return articleService.getArticleById(id);
